@@ -1,0 +1,144 @@
+{
+  "n_rows": 20115529,
+  "n_unique_feature_vectors": 8945830,
+  "frac_rows_that_are_repeats": 0.5552774177601791,
+  "rows_in_groups_size_gt_1": 12084323,
+  "largest_groups": [
+    {
+      "size": 492330,
+      "classes": {
+        "FTP-BruteForce": 386720,
+        "DoS_attacks-SlowHTTPTest": 105550,
+        "SSH-Bruteforce": 60
+      }
+    },
+    {
+      "size": 90163,
+      "classes": {
+        "Benign": 90163
+      }
+    },
+    {
+      "size": 81545,
+      "classes": {
+        "Benign": 80302,
+        "Infilteration": 1243
+      }
+    },
+    {
+      "size": 73435,
+      "classes": {
+        "Benign": 73435
+      }
+    },
+    {
+      "size": 58329,
+      "classes": {
+        "Benign": 57696,
+        "Infilteration": 633
+      }
+    },
+    {
+      "size": 51706,
+      "classes": {
+        "Benign": 50807,
+        "Infilteration": 899
+      }
+    },
+    {
+      "size": 46605,
+      "classes": {
+        "Benign": 46605
+      }
+    },
+    {
+      "size": 45452,
+      "classes": {
+        "Benign": 44861,
+        "Infilteration": 591
+      }
+    },
+    {
+      "size": 45224,
+      "classes": {
+        "Benign": 44444,
+        "Infilteration": 780
+      }
+    },
+    {
+      "size": 45078,
+      "classes": {
+        "Benign": 44357,
+        "Infilteration": 721
+      }
+    },
+    {
+      "size": 43958,
+      "classes": {
+        "Benign": 43958
+      }
+    },
+    {
+      "size": 42457,
+      "classes": {
+        "Benign": 42457
+      }
+    },
+    {
+      "size": 41928,
+      "classes": {
+        "Benign": 41928
+      }
+    },
+    {
+      "size": 41067,
+      "classes": {
+        "Benign": 40267,
+        "Infilteration": 800
+      }
+    },
+    {
+      "size": 41046,
+      "classes": {
+        "Benign": 41046
+      }
+    }
+  ],
+  "unique_vectors_by_class": {
+    "Benign": 8178232,
+    "Bot": 2804,
+    "Brute_Force_-Web": 1105,
+    "Brute_Force_-XSS": 66,
+    "DDOS_attack-HOIC": 244060,
+    "DDOS_attack-LOIC-UDP": 1723,
+    "DDoS_attacks-LOIC-HTTP": 265827,
+    "DoS_attacks-GoldenEye": 27410,
+    "DoS_attacks-Hulk": 100072,
+    "DoS_attacks-SlowHTTPTest": 1,
+    "DoS_attacks-Slowloris": 3510,
+    "FTP-BruteForce": 1,
+    "Infilteration": 48442,
+    "SQL_Injection": 116,
+    "SSH-Bruteforce": 93980
+  },
+  "rows_by_class": {
+    "Benign": 17514626,
+    "DDOS_attack-HOIC": 1032311,
+    "FTP-BruteForce": 386720,
+    "DDoS_attacks-LOIC-HTTP": 288589,
+    "Bot": 207703,
+    "SSH-Bruteforce": 188474,
+    "Infilteration": 188152,
+    "DoS_attacks-SlowHTTPTest": 105550,
+    "DoS_attacks-Hulk": 100076,
+    "DoS_attacks-GoldenEye": 61300,
+    "DoS_attacks-Slowloris": 36040,
+    "DDOS_attack-LOIC-UDP": 3450,
+    "Brute_Force_-Web": 1618,
+    "Brute_Force_-XSS": 480,
+    "SQL_Injection": 440
+  },
+  "label_conflicting_groups": 21414,
+  "label_conflicting_rows": 4841562,
+  "label_noise_minority_rows": 103707
+}

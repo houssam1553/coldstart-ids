@@ -1,0 +1,126 @@
+{
+  "n_rows": 2365424,
+  "n_unique_feature_vectors": 1403719,
+  "frac_rows_that_are_repeats": 0.40656770202720527,
+  "rows_in_groups_size_gt_1": 1024845,
+  "largest_groups": [
+    {
+      "size": 202129,
+      "classes": {
+        "Benign": 202129
+      }
+    },
+    {
+      "size": 63764,
+      "classes": {
+        "Benign": 63764
+      }
+    },
+    {
+      "size": 29920,
+      "classes": {
+        "Benign": 29920
+      }
+    },
+    {
+      "size": 20716,
+      "classes": {
+        "Benign": 20716
+      }
+    },
+    {
+      "size": 17806,
+      "classes": {
+        "Benign": 17806
+      }
+    },
+    {
+      "size": 15875,
+      "classes": {
+        "Benign": 15875
+      }
+    },
+    {
+      "size": 15505,
+      "classes": {
+        "Benign": 15505
+      }
+    },
+    {
+      "size": 15495,
+      "classes": {
+        "Benign": 15495
+      }
+    },
+    {
+      "size": 13368,
+      "classes": {
+        "Benign": 13368
+      }
+    },
+    {
+      "size": 13090,
+      "classes": {
+        "Generic": 12860,
+        "Backdoor": 230
+      }
+    },
+    {
+      "size": 12830,
+      "classes": {
+        "Benign": 12830
+      }
+    },
+    {
+      "size": 11541,
+      "classes": {
+        "Benign": 11541
+      }
+    },
+    {
+      "size": 10034,
+      "classes": {
+        "Benign": 10034
+      }
+    },
+    {
+      "size": 7466,
+      "classes": {
+        "Benign": 7466
+      }
+    },
+    {
+      "size": 7102,
+      "classes": {
+        "Benign": 7102
+      }
+    }
+  ],
+  "unique_vectors_by_class": {
+    "Analysis": 1226,
+    "Backdoor": 3656,
+    "Benign": 1307351,
+    "DoS": 5360,
+    "Exploits": 40424,
+    "Fuzzers": 26987,
+    "Generic": 5726,
+    "Reconnaissance": 11908,
+    "Shellcode": 2316,
+    "Worms": 146
+  },
+  "rows_by_class": {
+    "Benign": 2237731,
+    "Exploits": 42748,
+    "Fuzzers": 33816,
+    "Generic": 19651,
+    "Reconnaissance": 17074,
+    "DoS": 5980,
+    "Backdoor": 4659,
+    "Shellcode": 2381,
+    "Analysis": 1226,
+    "Worms": 158
+  },
+  "label_conflicting_groups": 0,
+  "label_conflicting_rows": 0,
+  "label_noise_minority_rows": 0
+}

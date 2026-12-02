@@ -1,0 +1,13 @@
+{
+  "config_hash": "2254e5e5915a",
+  "env": {
+    "python": "3.12.16",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1"
+  }
+}

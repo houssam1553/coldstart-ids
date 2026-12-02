@@ -1,0 +1,36 @@
+{
+  "dataset": "nf_bot_iot_v3",
+  "hours_spanned": 844,
+  "nonempty_hours": 35,
+  "duplicate_summary": {
+    "n_rows": 16933808,
+    "n_unique_feature_vectors": 1556305,
+    "frac_rows_that_are_repeats": 0.9080948006496826,
+    "label_conflicting_groups": 6757,
+    "label_conflicting_rows": 408113,
+    "label_noise_minority_rows": 23119
+  },
+  "time_proxy_features": [],
+  "top5_time_correlations": [
+    {
+      "feature": "IN_PKTS",
+      "spearman_with_time": 0.5422406850126519
+    },
+    {
+      "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+      "spearman_with_time": -0.539290304221619
+    },
+    {
+      "feature": "TCP_WIN_MAX_IN",
+      "spearman_with_time": -0.5273604055023302
+    },
+    {
+      "feature": "TCP_FLAGS",
+      "spearman_with_time": -0.5260131246300233
+    },
+    {
+      "feature": "SERVER_TCP_FLAGS",
+      "spearman_with_time": -0.5177870221895109
+    }
+  ]
+}

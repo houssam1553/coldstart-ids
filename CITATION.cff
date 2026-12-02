@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "coldstart-ids: cold-start label selection for target-only IoT intrusion detection"
+authors:
+  - family-names: Zitoune
+    given-names: Houssam
+    affiliation: "Université 20 Août 1955 Skikda"
+  - family-names: Boulaiche
+    given-names: Mehdi
+    affiliation: "Université 20 Août 1955 Skikda"
+  - family-names: Chikh
+    given-names: Ramdane
+    affiliation: "Université 20 Août 1955 Skikda"
+version: 1.0.0
+date-released: 2026-12-02
+license: MIT

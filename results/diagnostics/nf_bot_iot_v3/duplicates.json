@@ -1,0 +1,120 @@
+{
+  "n_rows": 16933808,
+  "n_unique_feature_vectors": 1556305,
+  "frac_rows_that_are_repeats": 0.9080948006496826,
+  "rows_in_groups_size_gt_1": 16045124,
+  "largest_groups": [
+    {
+      "size": 208636,
+      "classes": {
+        "DoS": 122631,
+        "DDoS": 86005
+      }
+    },
+    {
+      "size": 99653,
+      "classes": {
+        "DoS": 99653
+      }
+    },
+    {
+      "size": 22084,
+      "classes": {
+        "Reconnaissance": 22084
+      }
+    },
+    {
+      "size": 13911,
+      "classes": {
+        "Reconnaissance": 13911
+      }
+    },
+    {
+      "size": 12421,
+      "classes": {
+        "Reconnaissance": 12421
+      }
+    },
+    {
+      "size": 10252,
+      "classes": {
+        "Reconnaissance": 8716,
+        "Benign": 1536
+      }
+    },
+    {
+      "size": 7024,
+      "classes": {
+        "DoS": 3605,
+        "DDoS": 3419
+      }
+    },
+    {
+      "size": 5615,
+      "classes": {
+        "Reconnaissance": 5615
+      }
+    },
+    {
+      "size": 4189,
+      "classes": {
+        "Reconnaissance": 4189
+      }
+    },
+    {
+      "size": 3503,
+      "classes": {
+        "Reconnaissance": 3228,
+        "Benign": 275
+      }
+    },
+    {
+      "size": 2886,
+      "classes": {
+        "Reconnaissance": 2886
+      }
+    },
+    {
+      "size": 2647,
+      "classes": {
+        "DoS": 2647
+      }
+    },
+    {
+      "size": 2559,
+      "classes": {
+        "DoS": 2559
+      }
+    },
+    {
+      "size": 2382,
+      "classes": {
+        "DoS": 2382
+      }
+    },
+    {
+      "size": 2277,
+      "classes": {
+        "DoS": 1275,
+        "DDoS": 1002
+      }
+    }
+  ],
+  "unique_vectors_by_class": {
+    "Benign": 21951,
+    "DDoS": 287453,
+    "DoS": 354734,
+    "Reconnaissance": 898729,
+    "Theft": 448
+  },
+  "rows_by_class": {
+    "DoS": 8034190,
+    "DDoS": 7150882,
+    "Reconnaissance": 1695132,
+    "Benign": 51989,
+    "Theft": 1615
+  },
+  "label_conflicting_groups": 6757,
+  "label_conflicting_rows": 408113,
+  "label_noise_minority_rows": 23119
+}

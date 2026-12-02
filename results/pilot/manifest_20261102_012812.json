@@ -1,0 +1,158 @@
+{
+  "config": {
+    "project_seed": 20261101,
+    "paths": {
+      "raw_dir": "data/raw",
+      "interim_dir": "data/interim",
+      "processed_dir": "data/processed",
+      "results_dir": "results"
+    },
+    "datasets": {
+      "nf_ton_iot_v3": {
+        "csv": "NF-ToN-IoT-v3.csv"
+      },
+      "nf_unsw_nb15_v3": {
+        "csv": "NF-UNSW-NB15-v3.csv"
+      }
+    },
+    "columns": {
+      "label": "Label",
+      "attack": "Attack",
+      "time_cols": [
+        "FLOW_START_MILLISECONDS",
+        "FLOW_END_MILLISECONDS"
+      ],
+      "identifiers": [
+        "IPV4_SRC_ADDR",
+        "IPV4_DST_ADDR",
+        "L4_SRC_PORT",
+        "DNS_QUERY_ID"
+      ],
+      "extra_drop": []
+    },
+    "conversion": {
+      "chunksize": 500000
+    },
+    "split": {
+      "pool_fraction": 0.5,
+      "pool_max_rows": 200000,
+      "test_max_rows": 300000,
+      "cross_split_duplicates": "drop_from_test",
+      "arrival_windows_hours": [
+        6,
+        24
+      ],
+      "split_seed_key": "split-v1",
+      "extra_variants": [
+        "classtemporal"
+      ]
+    },
+    "sanity": {
+      "sample_rows": 400000,
+      "seeds": 3,
+      "train_sizes": [
+        200,
+        50000
+      ],
+      "test_max_rows": 100000,
+      "learners": [
+        "rf",
+        "xgb"
+      ]
+    },
+    "diagnostics": {
+      "spearman_sample_rows": 200000,
+      "time_proxy_threshold": 0.9
+    },
+    "experiment": {
+      "name": "pilot",
+      "datasets": [
+        "nf_ton_iot_v3",
+        "nf_unsw_nb15_v3"
+      ],
+      "variants": [
+        "classtemporal",
+        "full"
+      ],
+      "strategies": [
+        "random",
+        "dedup_random",
+        "kmeans_centroids",
+        "typiclust",
+        "margin",
+        "stratified_oracle"
+      ],
+      "budgets": [
+        10,
+        20,
+        50,
+        100,
+        200
+      ],
+      "learners": [
+        "rf",
+        "xgb"
+      ],
+      "seeds": 10,
+      "tasks": [
+        "binary"
+      ],
+      "oneclass": [
+        "iforest_unlabelled",
+        "iforest_benign",
+        "knn_benign"
+      ],
+      "selector_space": {
+        "log1p": true,
+        "pca_dims": null
+      },
+      "selector_params": {
+        "margin": {
+          "seed_size": 10,
+          "batch_size": 10,
+          "n_estimators": 100,
+          "candidate_cap": 50000
+        },
+        "typiclust": {
+          "knn": 20,
+          "max_cluster_candidates": 20000
+        },
+        "probcover": {
+          "subsample": 20000,
+          "purity": 0.95,
+          "pseudo_k": 20
+        }
+      },
+      "learner_test_cap": {
+        "tabpfn": 20000
+      },
+      "primary_metric": {
+        "default": "recall_at_1pct_fpr",
+        "nf_bot_iot_v3": "pr_auc_benign"
+      }
+    },
+    "decision": {
+      "variant": "classtemporal",
+      "max_budget": 50,
+      "min_gain": 0.02,
+      "exclude": [
+        "random",
+        "dedup_random",
+        "stratified_oracle"
+      ]
+    }
+  },
+  "config_hash": "1bef1cba3fde",
+  "git_commit": null,
+  "env": {
+    "python": "3.12.16",
+    "platform": "macOS-26.4.1-arm64-arm-64bit",
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "pyarrow": "26.0.0",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "scipy": "1.18.1"
+  },
+  "started": "2026-11-02 01:28:12"
+}

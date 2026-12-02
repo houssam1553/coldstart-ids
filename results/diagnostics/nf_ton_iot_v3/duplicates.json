@@ -1,0 +1,145 @@
+{
+  "n_rows": 27520260,
+  "n_unique_feature_vectors": 5512416,
+  "frac_rows_that_are_repeats": 0.7996960784527471,
+  "rows_in_groups_size_gt_1": 22832064,
+  "largest_groups": [
+    {
+      "size": 1672654,
+      "classes": {
+        "ddos": 1671924,
+        "injection": 695,
+        "Benign": 33,
+        "xss": 2
+      }
+    },
+    {
+      "size": 906136,
+      "classes": {
+        "ddos": 899037,
+        "Benign": 4184,
+        "injection": 2344,
+        "xss": 557,
+        "password": 14
+      }
+    },
+    {
+      "size": 883575,
+      "classes": {
+        "Benign": 883575
+      }
+    },
+    {
+      "size": 377127,
+      "classes": {
+        "Benign": 377127
+      }
+    },
+    {
+      "size": 306172,
+      "classes": {
+        "scanning": 265628,
+        "Benign": 40544
+      }
+    },
+    {
+      "size": 291881,
+      "classes": {
+        "scanning": 188920,
+        "Benign": 102961
+      }
+    },
+    {
+      "size": 252242,
+      "classes": {
+        "Benign": 252242
+      }
+    },
+    {
+      "size": 251966,
+      "classes": {
+        "ddos": 251966
+      }
+    },
+    {
+      "size": 218141,
+      "classes": {
+        "Benign": 218141
+      }
+    },
+    {
+      "size": 148706,
+      "classes": {
+        "ddos": 148700,
+        "Benign": 4,
+        "injection": 2
+      }
+    },
+    {
+      "size": 105262,
+      "classes": {
+        "Benign": 89314,
+        "ddos": 15948
+      }
+    },
+    {
+      "size": 99603,
+      "classes": {
+        "Benign": 84299,
+        "ddos": 15304
+      }
+    },
+    {
+      "size": 82409,
+      "classes": {
+        "xss": 78168,
+        "Benign": 2707,
+        "injection": 1223,
+        "ddos": 311
+      }
+    },
+    {
+      "size": 76936,
+      "classes": {
+        "password": 54266,
+        "Benign": 22670
+      }
+    },
+    {
+      "size": 76849,
+      "classes": {
+        "ddos": 76779,
+        "injection": 67,
+        "Benign": 2,
+        "xss": 1
+      }
+    }
+  ],
+  "unique_vectors_by_class": {
+    "Backdoor": 20641,
+    "Benign": 2282642,
+    "ddos": 451474,
+    "dos": 121803,
+    "injection": 338686,
+    "mitm": 4951,
+    "password": 697124,
+    "ransomware": 2830,
+    "scanning": 225074,
+    "xss": 1561604
+  },
+  "rows_by_class": {
+    "Benign": 16792214,
+    "ddos": 4141256,
+    "xss": 2834435,
+    "password": 1594777,
+    "scanning": 1358977,
+    "injection": 381777,
+    "dos": 203456,
+    "Backdoor": 203384,
+    "mitm": 6013,
+    "ransomware": 3971
+  },
+  "label_conflicting_groups": 173777,
+  "label_conflicting_rows": 13336123,
+  "label_noise_minority_rows": 1166775
+}

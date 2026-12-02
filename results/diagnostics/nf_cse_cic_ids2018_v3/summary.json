@@ -1,0 +1,36 @@
+{
+  "dataset": "nf_cse_cic_ids2018_v3",
+  "hours_spanned": 392,
+  "nonempty_hours": 145,
+  "duplicate_summary": {
+    "n_rows": 20115529,
+    "n_unique_feature_vectors": 8945830,
+    "frac_rows_that_are_repeats": 0.5552774177601791,
+    "label_conflicting_groups": 21414,
+    "label_conflicting_rows": 4841562,
+    "label_noise_minority_rows": 103707
+  },
+  "time_proxy_features": [],
+  "top5_time_correlations": [
+    {
+      "feature": "L4_DST_PORT",
+      "spearman_with_time": 0.22711840713842957
+    },
+    {
+      "feature": "L7_PROTO",
+      "spearman_with_time": 0.09781017429306894
+    },
+    {
+      "feature": "DST_TO_SRC_IAT_MIN",
+      "spearman_with_time": 0.09422690206845663
+    },
+    {
+      "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+      "spearman_with_time": -0.08288266802997889
+    },
+    {
+      "feature": "TCP_WIN_MAX_OUT",
+      "spearman_with_time": 0.08001701120754855
+    }
+  ]
+}

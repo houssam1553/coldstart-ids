@@ -1,0 +1,36 @@
+{
+  "dataset": "nf_unsw_nb15_v3",
+  "hours_spanned": 649,
+  "nonempty_hours": 26,
+  "duplicate_summary": {
+    "n_rows": 2365424,
+    "n_unique_feature_vectors": 1403719,
+    "frac_rows_that_are_repeats": 0.40656770202720527,
+    "label_conflicting_groups": 0,
+    "label_conflicting_rows": 0,
+    "label_noise_minority_rows": 0
+  },
+  "time_proxy_features": [],
+  "top5_time_correlations": [
+    {
+      "feature": "MIN_TTL",
+      "spearman_with_time": 0.08913759708280496
+    },
+    {
+      "feature": "MIN_IP_PKT_LEN",
+      "spearman_with_time": -0.07191420292637558
+    },
+    {
+      "feature": "MAX_TTL",
+      "spearman_with_time": 0.05461144575128145
+    },
+    {
+      "feature": "DST_TO_SRC_AVG_THROUGHPUT",
+      "spearman_with_time": -0.041560841742548156
+    },
+    {
+      "feature": "OUT_BYTES",
+      "spearman_with_time": -0.035193493309394815
+    }
+  ]
+}

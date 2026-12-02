@@ -1,0 +1,97 @@
+# Pilot configuration. Every run records the hash of this file in its manifest,
+# so if you change anything here, re-run the scripts that depend on it.
+
+project_seed: 20261101          # master seed; all other seeds are derived from it + string keys
+
+paths:                           # relative to the project root
+  raw_dir: data/raw              # put the original CSVs here
+  interim_dir: data/interim      # converted parquet (one folder per dataset)
+  processed_dir: data/processed  # pool/test splits
+  results_dir: results
+
+datasets:
+  # key: short name used everywhere; csv: file name inside raw_dir.
+  # Adjust the file names to match your downloads.
+  nf_ton_iot_v3:
+    csv: NF-ToN-IoT-v3.csv
+  nf_unsw_nb15_v3:
+    csv: NF-UNSW-NB15-v3.csv
+  # Later:
+  # nf_bot_iot_v3:      {csv: NF-BoT-IoT-v3.csv}
+  # nf_cse_cic_ids2018_v3: {csv: NF-CSE-CIC-IDS2018-v3.csv}
+
+columns:
+  label: Label                   # binary 0 = benign, 1 = attack
+  attack: Attack                 # class name (multi-class)
+  # Timestamps: stored (for the sanity check and the chronological split) but NEVER used as features.
+  time_cols: [FLOW_START_MILLISECONDS, FLOW_END_MILLISECONDS]
+  # Identifiers: dropped at conversion time, never stored.
+  #  - IPs and the ephemeral source port identify hosts/sessions, not behaviour.
+  #  - DNS_QUERY_ID is a random per-query transaction id -> memorisable identifier.
+  identifiers: [IPV4_SRC_ADDR, IPV4_DST_ADDR, L4_SRC_PORT, DNS_QUERY_ID]
+  # Stored but excluded from the model features (and from duplicate grouping).
+  # L4_DST_PORT is kept by default (it encodes the service), but it is a known
+  # shortcut in testbed datasets; run an ablation with it moved here before submission.
+  extra_drop: []
+
+conversion:
+  chunksize: 500000              # rows per CSV chunk; lower it if your Mac swaps
+
+split:
+  pool_fraction: 0.5             # first 50% of flows in time -> pool region, rest -> test region
+  pool_max_rows: 200000          # uniform subsample of the pool region (keeps its time span)
+  test_max_rows: 300000          # uniform subsample of the test region, for evaluation speed
+  # What to do with test flows whose feature vector also occurs in the pool region:
+  #   drop_from_test -> no duplicate group crosses the split (main protocol)
+  #   keep           -> deployment-faithful but optimistic; report as a secondary number
+  cross_split_duplicates: drop_from_test
+  # Arrival-constrained variants: the pool is only the first W hours of traffic.
+  # The test set is identical to the 'full' variant (duplicates are always checked
+  # against the whole pool half), so variants are directly comparable.
+  arrival_windows_hours: [6, 24]
+  split_seed_key: split-v1       # change only if you deliberately want a different pool/test draw
+  # classtemporal: every class cut at its own temporal median (added 2026-11-02 after the
+  # ToN-IoT diagnostics showed attacks run as consecutive campaigns: a global cut leaves
+  # 5 of 6 test attack classes absent from the pool). Main protocol for label selection.
+  extra_variants: [classtemporal]
+
+sanity:                          # Day 2: how much do timestamps / random splits / duplicates inflate results?
+  sample_rows: 400000            # uniform sample of the whole dataset
+  seeds: 3
+  train_sizes: [200, 50000]      # a "few-label" and a "plenty of labels" regime
+  test_max_rows: 100000
+  learners: [rf, xgb]
+
+diagnostics:
+  spearman_sample_rows: 200000
+  time_proxy_threshold: 0.9      # |Spearman(feature, time)| above this is flagged as a time proxy
+
+experiment:                      # Day 5 (scripts/05_run_experiment.py)
+  name: pilot_v2                 # v1 (results/pilot) had the XGBoost tiny-n collapse
+  datasets: [nf_ton_iot_v3, nf_unsw_nb15_v3]
+  variants: [classtemporal, full]   # run classtemporal first: --variants classtemporal
+  strategies: [random, dedup_random, kmeans_centroids, typiclust, margin, balanced_oracle, stratified_oracle]
+  budgets: [10, 20, 50, 100, 200]
+  learners: [rf, xgb]
+  seeds: 10
+  tasks: [binary]                # add 'multiclass' for per-class F1 (doubles the run time)
+  oneclass: [iforest_unlabelled, iforest_benign, knn_benign]
+  selector_space: {log1p: true, pca_dims: null}
+  selector_params:
+    margin: {seed_size: 10, batch_size: 10, n_estimators: 100, candidate_cap: 50000}
+    typiclust: {knn: 20, max_cluster_candidates: 20000}
+    probcover: {subsample: 20000, purity: 0.95, pseudo_k: 20}
+  learner_test_cap: {tabpfn: 20000}
+  primary_metric:                # the metric the kill criterion uses
+    # 2026-11-02, decided from Day-2 diagnostics BEFORE any selection results:
+    # PR-AUC(attack) is saturated (0.93-0.97 even under the strict protocol), recall at
+    # 1% FPR is not (0.20-0.48). PR-AUC is still reported everywhere.
+    default: recall_at_1pct_fpr
+    nf_bot_iot_v3: pr_auc_benign # benign is the rare class there
+
+decision:                        # Day 7 (scripts/06_analyse.py)
+  variant: classtemporal
+  max_budget: 50
+  min_gain: 0.02
+  exclude: [random, dedup_random, balanced_oracle, stratified_oracle]
+  also_report: [roc_auc, pr_auc_attack]
