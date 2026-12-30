@@ -52,19 +52,19 @@ The follow-up experiments each have their own config; run
 | Main results, CSE-CIC-IDS2018, Appendix B | `full.yaml`, `probcover_rerun.yaml` | `results/full_study/`, `results/probcover_rerun/` | `06_analyse.py` |
 | Hybrids and control | `hybrids_r2.yaml` | `results/hybrids_r2/` | `06_analyse.py` |
 | Why some selectors fail (class separation) | `full.yaml` | `results/separation/` | `08_separation.py` |
-| Ablations: features (TTL, destination port) | `abl_full_nottl.yaml`, `abl_full_nodstport.yaml` | `results/abl_full_*` | `06_analyse.py` |
-| Ablations: test duplicates kept | `abl_full_splits.yaml` | `results/abl_full_splits/` | `06_analyse.py` |
-| Ablations: conflicting labels | `label_majority.yaml`, `label_exclude_conflicts.yaml` | `results/label_*` | `06_analyse.py` |
+| Ablations: features (TTL, destination port) | `abl_full_nottl.yaml`, `abl_full_nodstport.yaml`; CSE-CIC-IDS2018: `abl_full_nottl_cic.yaml`, `abl_full_nodstport_cic.yaml` | `results/abl_full_*` | `06_analyse.py` |
+| Ablations: test duplicates kept | `abl_full_splits.yaml`; CSE-CIC-IDS2018: `abl_full_splits_cic.yaml` (run `02_split.py` for the `classtemporal_keepdup` variant first) | `results/abl_full_splits*/` | `06_analyse.py` |
+| Ablations: conflicting labels | `label_majority.yaml`, `label_exclude_conflicts.yaml`; CSE-CIC-IDS2018: `label_majority_cic.yaml`, `label_exclude_conflicts_cic.yaml` | `results/label_*` | `06_analyse.py` |
 | Ablations: pool draws (5 draws, A/A check) | `pool_draws.yaml` | `results/pool_draws/` | `10_pool_draws.py` |
 | CLAIRE and its component ablation | `claire_run.yaml`, `claire_ablation.yaml` | `results/claire_run/`, `results/claire_ablation/` | `06_analyse.py` |
 | Controlled class-ratio experiment | `ratio.yaml` | `results/ratio_study/` | `06_analyse.py` |
-| Benign-only detector realism | `benign_real.yaml` | `results/benign_realism/` | `06_analyse.py` |
+| Benign-only detector realism | `benign_real.yaml`; CSE-CIC-IDS2018: `benign_realism_cic.yaml` | `results/benign_realism*/` | `06_analyse.py` |
 | Operational metrics, BoT-IoT test CIs | `full.yaml` | `results/extra_metrics/` | `07_extra_metrics.py` |
 | Mann–Whitney check of the Wilcoxon verdicts | `full.yaml` | `results/full_study/` | `09_mannwhitney_check.py` |
 
 `results/` in this repository holds the summary files (statistics, summaries, figures,
-manifests). The per-run records (`runs.jsonl`, 18 files, 330 MB; 19 MB as `coldstart-ids-runs.tar.gz`) are archived separately; see
-the Data and code availability statement of the paper. Put them back under `results/<folder>/`
+manifests). The per-run records (`runs.jsonl`, 24 files; about 20 MB as `coldstart-ids-runs.tar.gz`) are archived on Zenodo,
+https://doi.org/10.5281/zenodo.24761939. Put them back under `results/<folder>/`
 to re-run the analysis scripts without re-running the experiments.
 
 Rough cost: the full grid is several days on an M-series MacBook Air; most of it is random-forest
