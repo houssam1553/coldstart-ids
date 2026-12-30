@@ -63,7 +63,7 @@ The follow-up experiments each have their own config; run
 | Mann–Whitney check of the Wilcoxon verdicts | `full.yaml` | `results/full_study/` | `09_mannwhitney_check.py` |
 
 `results/` in this repository holds the summary files (statistics, summaries, figures,
-manifests). The per-run records (`runs.jsonl`, 24 files; about 20 MB as `coldstart-ids-runs.tar.gz`) are archived on Zenodo,
+manifests). The per-run records (`runs.jsonl`, 24 files; about 20 MB as `coldstart-ids-runs-v2.tar.gz`) are archived on Zenodo,
 https://doi.org/10.5281/zenodo.24761939. Put them back under `results/<folder>/`
 to re-run the analysis scripts without re-running the experiments.
 
